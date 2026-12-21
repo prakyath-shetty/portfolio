@@ -1,0 +1,140 @@
+// use prisma-next
+
+enum ProjectStatus {
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+model Profile {
+  id              Int      @id @default(autoincrement())
+  name            String
+  headline        String
+  bio             String?
+  location        String?
+  email           String?
+  phone           String?
+  githubUrl       String?
+  linkedinUrl     String?
+  resumeUrl       String?
+  profileImageUrl String?
+  createdAt       TimestamptzString @default(now())
+  updatedAt       temporal.updatedAtString()
+
+  skills          Skill[]
+  experiences     Experience[]
+  projects        Project[]
+  education       Education[]
+  certificates    Certificate[]
+}
+
+model Skill {
+  id         Int      @id @default(autoincrement())
+  name       String
+  category   String
+  sortOrder  Int      @default(0)
+  profileId  Int
+
+  profile    Profile  @relation(fields: [profileId], references: [id])
+
+  createdAt  TimestamptzString @default(now())
+  updatedAt  temporal.updatedAtString()
+
+  @@unique([profileId, name])
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  company     String
+  role        String
+  description String?
+  startDate   TimestamptzString
+  endDate     TimestamptzString?
+  isCurrent   Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  profileId   Int
+
+  profile     Profile  @relation(fields: [profileId], references: [id])
+
+  createdAt   TimestamptzString @default(now())
+  updatedAt   temporal.updatedAtString()
+}
+
+model Project {
+  id             Int           @id @default(autoincrement())
+  title          String
+  slug           String        @unique
+  shortDescription String
+  description    String?
+  problem        String?
+  solution       String?
+  architecture   String?
+  githubUrl      String?
+  demoUrl        String?
+  imageUrl       String?
+  featured       Boolean       @default(false)
+  status         ProjectStatus @default(COMPLETED)
+  sortOrder      Int           @default(0)
+  profileId      Int
+
+  profile        Profile       @relation(fields: [profileId], references: [id])
+  technologies   ProjectTechnology[]
+
+  createdAt      TimestamptzString @default(now())
+  updatedAt      temporal.updatedAtString()
+}
+
+model ProjectTechnology {
+  id          Int      @id @default(autoincrement())
+  projectId   Int
+  name        String
+  category    String?
+
+  project     Project  @relation(fields: [projectId], references: [id])
+
+  @@unique([projectId, name])
+}
+
+model Education {
+  id          Int      @id @default(autoincrement())
+  institution String
+  degree      String
+  field       String?
+  startDate   TimestamptzString?
+  endDate     TimestamptzString?
+  grade       String?
+  description String?
+  sortOrder   Int      @default(0)
+  profileId   Int
+
+  profile     Profile  @relation(fields: [profileId], references: [id])
+
+  createdAt   TimestamptzString @default(now())
+  updatedAt   temporal.updatedAtString()
+}
+
+model Certificate {
+  id          Int      @id @default(autoincrement())
+  name        String
+  issuer      String
+  issueDate   TimestamptzString?
+  credentialUrl String?
+  certificateUrl String?
+  description String?
+  sortOrder   Int      @default(0)
+  profileId   Int
+
+  profile     Profile  @relation(fields: [profileId], references: [id])
+
+  createdAt   TimestamptzString @default(now())
+  updatedAt   temporal.updatedAtString()
+}
+
+model ContactMessage {
+  id          Int      @id @default(autoincrement())
+  name        String
+  email       String
+  subject     String?
+  message     String
+  createdAt   TimestamptzString @default(now())
+}
