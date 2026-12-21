@@ -35,7 +35,7 @@ const main = async () => {
     console.log('Profile created:', profile.name);
   } else {
     await pool.query(
-      `UPDATE "Profile"
+      `UPDATE "profile"
        SET name = $1,
            headline = $2,
            bio = $3,
@@ -60,10 +60,10 @@ const main = async () => {
 
   // Remove deprecated VARUNA-AI project record if present
   await pool.query(
-    `DELETE FROM "ProjectTechnology"
-     WHERE "projectId" IN (SELECT id FROM "Project" WHERE slug = 'varuna-ai')`,
+    `DELETE FROM "projectTechnology"
+     WHERE "projectId" IN (SELECT id FROM "project" WHERE slug = 'varuna-ai')`,
   );
-  await pool.query(`DELETE FROM "Project" WHERE slug = 'varuna-ai'`);
+  await pool.query(`DELETE FROM "project" WHERE slug = 'varuna-ai'`);
 
   const projects = [
     {
@@ -121,7 +121,7 @@ const main = async () => {
 
     if (existingProject) {
       await pool.query(
-        `UPDATE "Project"
+        `UPDATE "project"
          SET title = $1,
              "shortDescription" = $2,
              description = $3,
@@ -129,7 +129,7 @@ const main = async () => {
              "githubUrl" = $5,
              "demoUrl" = $6,
              featured = $7,
-             status = $8::"ProjectStatus",
+             status = $8,
              "sortOrder" = $9
          WHERE id = $10`,
         [
@@ -201,7 +201,7 @@ const main = async () => {
 
     // Replace project technology tags to keep them aligned with current architecture
     await pool.query(
-      `DELETE FROM "ProjectTechnology" WHERE "projectId" = $1`,
+      `DELETE FROM "projectTechnology" WHERE "projectId" = $1`,
       [existingProject.id],
     );
 
@@ -233,7 +233,7 @@ const main = async () => {
     console.log('Experience seeded: FlyRankAI');
   } else {
     await pool.query(
-      `UPDATE "Experience"
+      `UPDATE "experience"
        SET "startDate" = $1,
            "endDate" = $2,
            "isCurrent" = $3
@@ -351,7 +351,7 @@ const main = async () => {
     }).first();
     if (existingCert) {
       await pool.query(
-        `UPDATE "Certificate"
+        `UPDATE "certificate"
          SET "issueDate" = $1,
              "credentialUrl" = $2,
              description = $3
