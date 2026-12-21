@@ -8,7 +8,8 @@ Full-stack developer portfolio built with **React 19**, **TypeScript**, and **Vi
 
 1. **AERIS** — *AI-Assisted Emergency Response and Incident Support System*
    - Multilingual citizen SOS reporting, authority coordination dashboard, Leaflet incident mapping, JWT/RBAC, STOMP/SockJS updates, Ollama advisory incident analysis, and Geoapify nearby-resource discovery.
-   - Architecture: `React 19 + TypeScript + Vite` → `Java 21 + Spring Boot 4 + Spring Security` → `MongoDB` *(Repository currently private)*.
+   - Architecture: `React 19 + TypeScript + Vite` → `Java 21 + Spring Boot 4 + Spring Security` → `MongoDB`.
+   - Repository: [github.com/prakyath-shetty/AERIS-Disaster-Management-System](https://github.com/prakyath-shetty/AERIS-Disaster-Management-System).
 2. **Cryptocurrency Portfolio Tracker (CryptoTrack)**
    - Full-stack platform unifying portfolio holdings, exchange trade sync, live market data via cached CoinGecko proxy, watchlists, price alerts, and news feeds.
    - Repository: [github.com/prakyath-shetty/crypto-zip-fresh](https://github.com/prakyath-shetty/crypto-zip-fresh) · Live Frontend (Vercel): [crypto-zip-fresh-chi.vercel.app](https://crypto-zip-fresh-chi.vercel.app) · Backend API (Render): `https://crypto-zip-fresh.onrender.com`.

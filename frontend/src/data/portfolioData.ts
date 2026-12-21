@@ -257,8 +257,8 @@ export const FALLBACK_EXPERIENCE: Experience[] = [
     description:
       'Gained hands-on backend engineering and REST API development experience, focusing on backend application logic, API design, and structured data management.',
     startDate: '2026-06-01',
-    endDate: null,
-    isCurrent: true,
+    endDate: '2026-09-07',
+    isCurrent: false,
     sortOrder: 1,
   },
 ];
@@ -306,14 +306,14 @@ export const FALLBACK_CERTIFICATES: Certificate[] = [
     name: 'Backend AI Engineering Internship Certificate',
     issuer: 'FlyRankAI',
     issueDate: '2026-09-07',
-    credentialUrl: null, // Verification URL (https://internship.flyrank.ai/verify) awaiting confirmation
+    credentialUrl: 'https://internship.flyrank.ai/verify',
     certificateUrl: null,
     description:
       'Certificate of Completion for the Backend AI Engineering Internship Program (ID: FR-D11-3BCCE-3F287 · Issued Sep 7, 2026).',
     sortOrder: 1,
     badgeText: 'Issued Sep 2026',
     periodLabel: 'ID: FR-D11-3BCCE-3F287',
-    credentialNote: 'Verification portal confirmation pending',
+    credentialNote: 'Verify using ID: FR-D11-3BCCE-3F287',
     topics: ['Backend Engineering', 'REST API Development', 'Structured Data'],
   },
   {
@@ -354,7 +354,7 @@ export const FALLBACK_PROJECTS: Project[] = [
       'Built a centralized reporting and coordination system with React/TypeScript/Leaflet maps, multilingual UI (English, Kannada, Hindi), JWT & role-based dashboards, STOMP/SockJS updates, Ollama advisory incident analysis, Geoapify nearby-resource lookup, and Spring Security controls.',
     architecture:
       'React 19 + TypeScript + Vite (Leaflet, STOMP/SockJS) → Java 21 + Spring Boot 4 + Spring Security (JWT, Ollama, Geoapify) → MongoDB.',
-    githubUrl: null, // Private repository: prakyath-shetty/AERIS-Disaster-Management-System
+    githubUrl: 'https://github.com/prakyath-shetty/AERIS-Disaster-Management-System',
     demoUrl: null,
     imageUrl: null,
     featured: true,
@@ -450,7 +450,6 @@ const PROJECT_SUPPLEMENTS: Record<string, ProjectSupplement> = {
   aeris: {
     categoryLabel: 'Full-Stack Development | Backend Engineering | Emergency Management',
     domain: 'Full-Stack',
-    isPrivateRepo: true,
     migrationNote:
       'Architecture Evolution: Migrated backend from Node.js/Express to Java 21, Spring Boot 4, and Spring Security with MongoDB persistence while retaining the React + TypeScript + Vite frontend.',
     features: [

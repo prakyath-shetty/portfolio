@@ -75,7 +75,7 @@ const main = async () => {
         'Disaster management and emergency response platform enabling citizens to submit GPS-pinned SOS reports and helping authorities coordinate incident triage, resource discovery, and status tracking. Migrated from Node.js/Express to Java 21 and Spring Boot 4 backed by MongoDB.',
       architecture:
         'React 19 + TypeScript + Vite (Leaflet, STOMP/SockJS) -> Java 21 + Spring Boot 4 + Spring Security (JWT, Ollama, Geoapify) -> MongoDB',
-      githubUrl: null,
+      githubUrl: 'https://github.com/prakyath-shetty/AERIS-Disaster-Management-System',
       demoUrl: null,
       featured: true,
       status: 'ACTIVE' as const,
@@ -213,7 +213,6 @@ const main = async () => {
     }
   }
 
-  // Keep FlyRankAI internship startDate & isCurrent consistent without inventing unconfirmed endDate
   const existingExperience = await db.orm.public.Experience.where({
     company: 'FlyRankAI',
     role: 'Backend AI Engineering Intern',
@@ -226,12 +225,21 @@ const main = async () => {
       description:
         'Gained hands-on backend engineering and REST API development experience, focusing on backend application logic, API design, and structured data management.',
       startDate: '2026-06-01',
-      endDate: null,
-      isCurrent: true,
+      endDate: '2026-09-07',
+      isCurrent: false,
       sortOrder: 1,
       profileId: profile.id,
     });
     console.log('Experience seeded: FlyRankAI');
+  } else {
+    await pool.query(
+      `UPDATE "Experience"
+       SET "startDate" = $1,
+           "endDate" = $2,
+           "isCurrent" = $3
+       WHERE id = $4`,
+      ['2026-06-01', '2026-09-07', false, existingExperience.id],
+    );
   }
 
   const skills = [
@@ -319,7 +327,7 @@ const main = async () => {
       name: 'Backend AI Engineering Internship Certificate',
       issuer: 'FlyRankAI',
       issueDate: '2026-09-07',
-      credentialUrl: null,
+      credentialUrl: 'https://internship.flyrank.ai/verify',
       description:
         'Certificate of Completion for the Backend AI Engineering Internship Program (ID: FR-D11-3BCCE-3F287 · Issued Sep 7, 2026).',
       sortOrder: 1,
@@ -341,7 +349,22 @@ const main = async () => {
       issuer: certificate.issuer,
       profileId: profile.id,
     }).first();
-    if (existingCert) continue;
+    if (existingCert) {
+      await pool.query(
+        `UPDATE "Certificate"
+         SET "issueDate" = $1,
+             "credentialUrl" = $2,
+             description = $3
+         WHERE id = $4`,
+        [
+          certificate.issueDate,
+          certificate.credentialUrl,
+          certificate.description,
+          existingCert.id,
+        ],
+      );
+      continue;
+    }
 
     await db.orm.public.Certificate.create({
       ...certificate,
