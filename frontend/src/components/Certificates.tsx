@@ -1,16 +1,11 @@
 import { useState } from 'react';
 import type { MouseEvent } from 'react';
 import type { Certificate } from '../types/portfolio';
-import { ArrowUpRightIcon, ShieldCheckIcon } from './Icons';
+import { ArrowUpRightIcon, AwardIcon } from './Icons';
 
 interface CertificatesProps {
   certificates: Certificate[];
 }
-
-const CERT_TOPICS: Record<string, string[]> = {
-  flyrankai: ['Backend Engineering', 'REST API Development', 'Structured Data'],
-  nptel: ['Relational Modeling', 'Normalization', 'SQL Querying', 'Transactions & Indexing'],
-};
 
 function handleCardSpotlight(e: MouseEvent<HTMLElement>) {
   const rect = e.currentTarget.getBoundingClientRect();
@@ -18,15 +13,11 @@ function handleCardSpotlight(e: MouseEvent<HTMLElement>) {
   e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
 }
 
-function getIssuerMeta(issuer: string): { code: string; topics: string[] } {
+function getCertCode(issuer: string): string {
   const lower = issuer.toLowerCase();
-  if (lower.includes('flyrank')) {
-    return { code: 'FA', topics: CERT_TOPICS.flyrankai };
-  }
-  if (lower.includes('nptel')) {
-    return { code: 'NP', topics: CERT_TOPICS.nptel };
-  }
-  return { code: issuer.slice(0, 2).toUpperCase(), topics: [] };
+  if (lower.includes('flyrank')) return 'FA';
+  if (lower.includes('nptel')) return 'NP';
+  return issuer.slice(0, 2).toUpperCase();
 }
 
 export default function CertificatesSection({
@@ -39,7 +30,6 @@ export default function CertificatesSection({
   const visibleCerts = certificates.slice(0, 2);
   const activeCert =
     visibleCerts.find((c) => c.id === selectedId) ?? visibleCerts[0];
-  const activeMeta = activeCert ? getIssuerMeta(activeCert.issuer) : null;
 
   return (
     <section
@@ -51,8 +41,8 @@ export default function CertificatesSection({
         <div>
           <h2 className="aurora-star-title">Certifications</h2>
           <p className="aurora-sub">
-            Select a credential card to inspect its verified scope and key
-            topics covered.
+            Completed certifications and coursework in backend engineering and
+            database management.
           </p>
         </div>
       </div>
@@ -61,7 +51,6 @@ export default function CertificatesSection({
         {visibleCerts.map((cert, index) => {
           const isSelected = cert.id === activeCert?.id;
           const verifyUrl = cert.credentialUrl ?? cert.certificateUrl;
-          const meta = getIssuerMeta(cert.issuer);
 
           return (
             <article
@@ -72,16 +61,20 @@ export default function CertificatesSection({
               <div>
                 <div className="cert-card-top">
                   <div className="cert-brand-group">
-                    <span className="cert-monogram">{meta.code}</span>
+                    <span className="cert-monogram">
+                      {getCertCode(cert.issuer)}
+                    </span>
                     <div>
-                      <span className="cert-index">0{index + 1} · VERIFIED</span>
+                      <span className="cert-index">
+                        0{index + 1} · {cert.periodLabel ?? 'CREDENTIAL'}
+                      </span>
                       <div className="cert-issuer-line">{cert.issuer}</div>
                     </div>
                   </div>
 
-                  <span className="cert-verified-pill">
-                    <ShieldCheckIcon size={13} />
-                    Completed
+                  <span className="cert-completed-pill">
+                    <AwardIcon size={13} />
+                    {cert.badgeText ?? 'Completed'}
                   </span>
                 </div>
 
@@ -93,15 +86,17 @@ export default function CertificatesSection({
               </div>
 
               <div className="cert-card-bottom">
-                <div className="cert-topics-row">
-                  {meta.topics.map((topic) => (
-                    <span key={topic} className="cert-topic-chip">
-                      {topic}
-                    </span>
-                  ))}
-                </div>
+                {cert.topics && cert.topics.length > 0 && (
+                  <div className="cert-topics-row">
+                    {cert.topics.map((topic) => (
+                      <span key={topic} className="cert-topic-chip">
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+                )}
 
-                {verifyUrl && (
+                {verifyUrl ? (
                   <a
                     href={verifyUrl}
                     target="_blank"
@@ -112,31 +107,18 @@ export default function CertificatesSection({
                     Verify
                     <ArrowUpRightIcon size={12} />
                   </a>
+                ) : (
+                  cert.credentialNote && (
+                    <span className="cert-note-text">
+                      {cert.credentialNote}
+                    </span>
+                  )
                 )}
               </div>
             </article>
           );
         })}
       </div>
-
-      {activeCert && activeMeta && (
-        <div className="cert-inspector-bar">
-          <div>
-            <span className="aurora-label" style={{ marginBottom: '2px' }}>
-              Selected Credential
-            </span>
-            <strong style={{ fontSize: '0.94rem', color: 'var(--text)' }}>
-              {activeCert.name} — {activeCert.issuer}
-            </strong>
-          </div>
-
-          <span className="kbd-badge">
-            {activeCert.credentialUrl || activeCert.certificateUrl
-              ? 'Credential link verified'
-              : 'Verification link available upon request'}
-          </span>
-        </div>
-      )}
     </section>
   );
 }

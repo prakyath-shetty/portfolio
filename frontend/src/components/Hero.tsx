@@ -103,15 +103,14 @@ export default function Hero({
             <span className="hero-greeting-line">Hi, I&apos;m</span>
             <span className="cosmic-name-gradient">{profile.name}</span>
             <span className="cosmic-subrole">
-              Building Scalable Applications.
+              REST APIs, Billing Engines &amp; Real-Time Systems.
             </span>
           </h1>
 
           <p className="cosmic-hero-subtitle">
-            An aspiring <strong>Java Full-Stack Developer</strong> focused on
-            Backend Engineering, Cloud Computing and DevOps — engineering
-            reliable systems with Java, Spring Boot, REST APIs, databases, and
-            Docker.
+            <strong>{profile.headline}</strong> — building incident-response
+            platforms, portfolio trackers, and multi-tenant usage metering APIs
+            with Java, Spring Boot, Node.js, PostgreSQL, and MongoDB.
           </p>
 
           <div className="cosmic-hero-ctas">

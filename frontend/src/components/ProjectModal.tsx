@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { enrichProject } from '../data/portfolioData';
 import { api } from '../services/api';
 import type { EnrichedProject } from '../types/portfolio';
@@ -36,11 +36,25 @@ export default function ProjectModal({
     null,
   );
   const [simulating, setSimulating] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   const liveProject =
     fetchedProject && fetchedProject.slug === project?.slug
       ? fetchedProject
       : project;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (project && !dialog.open) {
+      dialog.showModal();
+    }
+    return () => {
+      if (dialog.open) {
+        dialog.close();
+      }
+    };
+  }, [project]);
 
   useEffect(() => {
     if (!project || !isLiveApi) return;
@@ -54,7 +68,7 @@ export default function ProjectModal({
         }
       })
       .catch(() => {
-        // Keep fallback enriched project
+        // Keep static project details
       });
 
     return () => {
@@ -67,9 +81,7 @@ export default function ProjectModal({
     const currentIndex = allProjects.findIndex((p) => p.slug === project.slug);
 
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      } else if (e.key === 'ArrowRight' && allProjects.length > 1) {
+      if (e.key === 'ArrowRight' && allProjects.length > 1) {
         onSelectProject(allProjects[(currentIndex + 1) % allProjects.length]);
       } else if (e.key === 'ArrowLeft' && allProjects.length > 1) {
         onSelectProject(
@@ -79,7 +91,7 @@ export default function ProjectModal({
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [project, allProjects, onClose, onSelectProject]);
+  }, [project, allProjects, onSelectProject]);
 
   useEffect(() => {
     if (!simulating || !liveProject) return;
@@ -118,14 +130,21 @@ export default function ProjectModal({
     liveProject.architectureNodes[0];
 
   return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="native-dialog case-dialog"
       aria-label={`${liveProject.title} details`}
-      onClick={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) {
+          onClose();
+        }
+      }}
     >
-      <div className="case-modal" onClick={(e) => e.stopPropagation()}>
+      <div className="case-modal">
         <div className="case-modal-header">
           <div>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', marginBottom: '8px' }}>
@@ -236,7 +255,7 @@ export default function ProjectModal({
                 }}
               >
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-                  Select any layer or simulate the request flow:
+                  Select any layer or trace the request flow:
                 </p>
 
                 <button
@@ -352,7 +371,7 @@ export default function ProjectModal({
                 View Repository
                 <ArrowUpRightIcon size={13} />
               </a>
-            ) : (
+            ) : liveProject.isPrivateRepo ? (
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
@@ -360,9 +379,9 @@ export default function ProjectModal({
                   color: 'var(--text-muted)',
                 }}
               >
-                Repository access available upon request
+                Private Repository — walkthrough available upon request
               </span>
-            )}
+            ) : null}
 
             {liveProject.demoUrl && (
               <a
@@ -400,6 +419,6 @@ export default function ProjectModal({
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

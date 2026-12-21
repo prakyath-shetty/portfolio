@@ -1,15 +1,10 @@
 import { useRef, useState } from 'react';
 import type { FormEvent, MouseEvent } from 'react';
 import { api } from '../services/api';
-import type {
-  ContactPayload,
-  DataSourceMode,
-  Profile,
-} from '../types/portfolio';
+import type { ContactPayload, Profile } from '../types/portfolio';
 import {
   ArrowUpRightIcon,
   CheckIcon,
-  CodeIcon,
   CopyIcon,
   FileTextIcon,
   GithubIcon,
@@ -20,7 +15,6 @@ import {
 
 interface ContactProps {
   profile: Profile;
-  dataSource: DataSourceMode;
   onCopyEmail: () => void;
   onDownloadResume: () => void;
   onToast: (message: string) => void;
@@ -49,16 +43,16 @@ const MESSAGE_PRESETS = [
       'Hi Prakyath, I would love to connect and discuss your work on AERIS and backend system design.',
   },
   {
-    label: 'Resume & Profile Request',
-    subject: 'Requesting Resume PDF & Availability',
+    label: 'Resume Request',
+    subject: 'Requesting Latest Resume PDF',
     message:
-      'Hi Prakyath, could you share your latest resume PDF and current internship availability?',
+      'Hi Prakyath, could you share your latest resume PDF and internship availability?',
   },
   {
     label: 'General Connect',
     subject: 'Connecting via Portfolio',
     message:
-      'Hi Prakyath, great work on your engineering projects! Would be glad to connect and stay in touch.',
+      'Hi Prakyath, I came across your portfolio and would be glad to connect.',
   },
 ];
 
@@ -76,7 +70,6 @@ function handleCardSpotlight(e: MouseEvent<HTMLElement>) {
 
 export default function ContactSection({
   profile,
-  dataSource,
   onCopyEmail,
   onDownloadResume,
   onToast,
@@ -93,14 +86,10 @@ export default function ContactSection({
     type: 'success' | 'error';
     text: string;
   } | null>(null);
-  const [showPayload, setShowPayload] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
-
-  const emailDisplay = profile.email ?? 'your-email@example.com';
-  const isPlaceholderEmail =
-    emailDisplay === 'your-email@example.com' || emailDisplay === '';
+  const directEmail = profile.email || 'gprakyathsshetty@gmail.com';
 
   const applyPreset = (presetLabel: string, focusForm = false) => {
     const preset = MESSAGE_PRESETS.find((p) => p.label === presetLabel);
@@ -155,13 +144,6 @@ export default function ContactSection({
     return next;
   };
 
-  const payloadPreview: ContactPayload = {
-    name: name.trim(),
-    email: email.trim(),
-    ...(subject.trim() ? { subject: subject.trim() } : {}),
-    message: message.trim(),
-  };
-
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     setSubmitState(null);
@@ -172,23 +154,26 @@ export default function ContactSection({
       return;
     }
 
+    const payload: ContactPayload = {
+      name: name.trim(),
+      email: email.trim(),
+      ...(subject.trim() ? { subject: subject.trim() } : {}),
+      message: message.trim(),
+    };
+
     setSubmitting(true);
     try {
-      const res = await api.sendContactMessage(payloadPreview);
+      const res = await api.sendContactMessage(payload);
       onToast('Message sent successfully!');
       handleReset();
       setSubmitState({
         type: 'success',
         text: res.message || 'Message received successfully.',
       });
-    } catch (err) {
-      const errorMessage =
-        err instanceof Error && err.name !== 'AbortError'
-          ? err.message
-          : 'Backend message service is currently offline — start the Express API server or update direct channels.';
+    } catch {
       setSubmitState({
         type: 'error',
-        text: errorMessage,
+        text: `Unable to deliver via the form right now. Please email directly at ${directEmail}.`,
       });
     } finally {
       setSubmitting(false);
@@ -217,8 +202,8 @@ export default function ContactSection({
         <div>
           <h2 className="aurora-star-title">Connect</h2>
           <p className="aurora-sub">
-            Open to software engineering internships across Java Full-Stack,
-            Backend Engineering, and DevOps roles.
+            Open to software engineering internships across Full-Stack, Backend
+            Engineering, and DevOps roles.
           </p>
         </div>
 
@@ -229,7 +214,7 @@ export default function ContactSection({
       </div>
 
       <div className="contact-banner-grid">
-        {/* Left Bento Panel: Availability + Role Sync + Channels */}
+        {/* Left Bento Panel: Availability + Channels */}
         <div className="aurora-inner-box contact-info-panel">
           <div>
             <div className="aurora-label">Availability &amp; Focus</div>
@@ -243,8 +228,8 @@ export default function ContactSection({
                 <strong>Bengaluru, IN</strong>
               </div>
               <div className="about-stat-tile">
-                <span>MESSAGE API</span>
-                <strong>{dataSource === 'live' ? 'Online' : 'Standby'}</strong>
+                <span>AVAILABILITY</span>
+                <strong>Internships</strong>
               </div>
             </div>
           </div>
@@ -252,49 +237,28 @@ export default function ContactSection({
           <div>
             <div className="aurora-label">Direct Channels</div>
             <div className="channel-list">
-              {isPlaceholderEmail ? (
+              <div className="channel-row">
+                <a href={`mailto:${directEmail}`} className="channel-left">
+                  <span className="channel-icon-badge">
+                    <MailIcon size={15} />
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <div className="channel-label">EMAIL</div>
+                    <div className="channel-value">{directEmail}</div>
+                  </div>
+                </a>
                 <button
                   type="button"
-                  className="channel-row"
-                  onClick={() => applyPreset('General Connect', true)}
+                  className="btn-ghost"
+                  style={{ padding: '5px 10px', fontSize: '0.72rem', flexShrink: 0 }}
+                  onClick={handleCopy}
                 >
-                  <div className="channel-left">
-                    <span className="channel-icon-badge">
-                      <MailIcon size={15} />
-                    </span>
-                    <div style={{ minWidth: 0, textAlign: 'left' }}>
-                      <div className="channel-label">DIRECT MESSAGE</div>
-                      <div className="channel-value">
-                        Write directly via composer →
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRightIcon size={14} style={{ color: 'var(--accent-cyan)' }} />
+                  {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
+                  {copied ? 'Copied' : 'Copy'}
                 </button>
-              ) : (
-                <div className="channel-row">
-                  <div className="channel-left">
-                    <span className="channel-icon-badge">
-                      <MailIcon size={15} />
-                    </span>
-                    <div style={{ minWidth: 0 }}>
-                      <div className="channel-label">EMAIL</div>
-                      <div className="channel-value">{emailDisplay}</div>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn-ghost"
-                    style={{ padding: '5px 10px', fontSize: '0.72rem' }}
-                    onClick={handleCopy}
-                  >
-                    {copied ? <CheckIcon size={13} /> : <CopyIcon size={13} />}
-                    {copied ? 'Copied' : 'Copy'}
-                  </button>
-                </div>
-              )}
+              </div>
 
-              {profile.githubUrl ? (
+              {profile.githubUrl && (
                 <a
                   href={profile.githubUrl}
                   target="_blank"
@@ -312,11 +276,11 @@ export default function ContactSection({
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRightIcon size={14} style={{ color: 'var(--accent-cyan)' }} />
+                  <ArrowUpRightIcon size={14} style={{ color: 'var(--accent-cyan)', flexShrink: 0 }} />
                 </a>
-              ) : null}
+              )}
 
-              {profile.linkedinUrl ? (
+              {profile.linkedinUrl && (
                 <a
                   href={profile.linkedinUrl}
                   target="_blank"
@@ -329,32 +293,11 @@ export default function ContactSection({
                     </span>
                     <div style={{ minWidth: 0 }}>
                       <div className="channel-label">LINKEDIN</div>
-                      <div className="channel-value">
-                        {profile.linkedinUrl.replace('https://', '')}
-                      </div>
+                      <div className="channel-value">G. Prakyath S. Shetty</div>
                     </div>
                   </div>
-                  <ArrowUpRightIcon size={14} style={{ color: 'var(--accent-cyan)' }} />
+                  <ArrowUpRightIcon size={14} style={{ color: 'var(--accent-cyan)', flexShrink: 0 }} />
                 </a>
-              ) : (
-                <button
-                  type="button"
-                  className="channel-row"
-                  onClick={() => applyPreset('General Connect', true)}
-                >
-                  <div className="channel-left">
-                    <span className="channel-icon-badge">
-                      <LinkedinIcon size={15} />
-                    </span>
-                    <div style={{ minWidth: 0, textAlign: 'left' }}>
-                      <div className="channel-label">LINKEDIN</div>
-                      <div className="channel-value">
-                        Profile link pending · Send note
-                      </div>
-                    </div>
-                  </div>
-                  <ArrowUpRightIcon size={14} style={{ color: 'var(--text-muted)' }} />
-                </button>
               )}
 
               {profile.resumeUrl ? (
@@ -363,7 +306,7 @@ export default function ContactSection({
                     <span className="channel-icon-badge">
                       <FileTextIcon size={15} />
                     </span>
-                    <div>
+                    <div style={{ minWidth: 0 }}>
                       <div className="channel-label">RESUME PDF</div>
                       <div className="channel-value">Download latest PDF</div>
                     </div>
@@ -371,7 +314,7 @@ export default function ContactSection({
                   <button
                     type="button"
                     className="btn-ghost"
-                    style={{ padding: '5px 10px', fontSize: '0.72rem' }}
+                    style={{ padding: '5px 10px', fontSize: '0.72rem', flexShrink: 0 }}
                     onClick={onDownloadResume}
                   >
                     Download
@@ -381,7 +324,7 @@ export default function ContactSection({
                 <button
                   type="button"
                   className="channel-row"
-                  onClick={() => applyPreset('Resume & Profile Request', true)}
+                  onClick={() => applyPreset('Resume Request', true)}
                 >
                   <div className="channel-left">
                     <span className="channel-icon-badge">
@@ -390,11 +333,11 @@ export default function ContactSection({
                     <div style={{ minWidth: 0, textAlign: 'left' }}>
                       <div className="channel-label">RESUME PDF</div>
                       <div className="channel-value">
-                        Request resume copy via composer
+                        Request resume copy via message
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRightIcon size={14} style={{ color: 'var(--text-muted)' }} />
+                  <ArrowUpRightIcon size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
                 </button>
               )}
             </div>
@@ -402,7 +345,7 @@ export default function ContactSection({
 
           <div className="contact-role-strip">
             <span className="aurora-label" style={{ marginBottom: '8px' }}>
-              Quick Role Alignment (Click to Pre-Fill)
+              Quick Role Alignment
             </span>
             <div className="interests-wrap">
               {ROLE_QUICK_PICKS.map((role) => {
@@ -431,39 +374,28 @@ export default function ContactSection({
           </div>
         </div>
 
-        {/* Right Bento Panel: Interactive Message Composer */}
+        {/* Right Bento Panel: Direct Message Composer */}
         <div className="aurora-inner-box contact-form-panel">
           <div className="contact-form-top">
             <div>
               <div className="aurora-label" style={{ marginBottom: '2px' }}>
-                Direct Message Composer
+                Direct Message
               </div>
               <span className="contact-endpoint-tag">
-                Choose a quick starter or compose directly
+                Choose a starter topic or write your inquiry below
               </span>
             </div>
 
-            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-              {hasAnyInput && (
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  style={{ padding: '5px 10px', fontSize: '0.71rem' }}
-                  onClick={handleReset}
-                >
-                  Reset
-                </button>
-              )}
+            {hasAnyInput && (
               <button
                 type="button"
-                className={`btn-ghost${showPayload ? ' active-toggle' : ''}`}
+                className="btn-ghost"
                 style={{ padding: '5px 10px', fontSize: '0.71rem' }}
-                onClick={() => setShowPayload((prev) => !prev)}
+                onClick={handleReset}
               >
-                <CodeIcon size={13} />
-                {showPayload ? 'Hide JSON' : 'JSON Preview'}
+                Reset
               </button>
-            </div>
+            )}
           </div>
 
           <div className="quick-preset-row">
@@ -486,6 +418,15 @@ export default function ContactSection({
           {submitState && (
             <div className={`form-banner ${submitState.type}`} role="status">
               <span>{submitState.text}</span>
+              {submitState.type === 'error' && (
+                <a
+                  href={`mailto:${directEmail}`}
+                  className="aurora-project-link"
+                  style={{ flexShrink: 0 }}
+                >
+                  Email Directly ↗
+                </a>
+              )}
             </div>
           )}
 
@@ -594,13 +535,6 @@ export default function ContactSection({
               <ArrowUpRightIcon size={14} />
             </button>
           </form>
-
-          {showPayload && (
-            <pre className="payload-preview" aria-label="Live JSON payload preview">
-              {`POST ${api.baseUrl}/contact\n` +
-                JSON.stringify(payloadPreview, null, 2)}
-            </pre>
-          )}
         </div>
       </div>
     </section>

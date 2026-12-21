@@ -60,8 +60,9 @@ function App() {
   const [rawProjects, setRawProjects] = useState<Project[]>(FALLBACK_PROJECTS);
   const [experiences, setExperiences] =
     useState<Experience[]>(FALLBACK_EXPERIENCE);
-  const [education] = useState<Education[]>(FALLBACK_EDUCATION);
-  const [certificates] = useState<Certificate[]>(FALLBACK_CERTIFICATES);
+  const [education, setEducation] = useState<Education[]>(FALLBACK_EDUCATION);
+  const [certificates, setCertificates] =
+    useState<Certificate[]>(FALLBACK_CERTIFICATES);
 
   const [dataSource, setDataSource] = useState<DataSourceMode>('checking');
   const [activeSection, setActiveSection] = useState('home');
@@ -74,13 +75,21 @@ function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [theme, setTheme] = useState<ThemeMode>(() => {
-    const saved = window.localStorage.getItem('portfolio-theme');
-    return saved === 'light' ? 'light' : 'cosmic';
+    try {
+      const saved = window.localStorage.getItem('portfolio-theme');
+      return saved === 'light' ? 'light' : 'cosmic';
+    } catch {
+      return 'cosmic';
+    }
   });
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('portfolio-theme', theme);
+    try {
+      window.localStorage.setItem('portfolio-theme', theme);
+    } catch {
+      // Ignore storage access restrictions
+    }
   }, [theme]);
 
   const toggleTheme = useCallback(() => {
@@ -108,33 +117,25 @@ function App() {
     return () => window.clearTimeout(timer);
   }, [toastMessage]);
 
-  const checkHealth = useCallback(async (): Promise<boolean> => {
-    setDataSource('checking');
-    try {
-      const health = await api.getHealth();
-      if (health.success) {
-        setDataSource('live');
-        return true;
-      }
-      setDataSource('snapshot');
-      return false;
-    } catch {
-      setDataSource('snapshot');
-      return false;
-    }
-  }, []);
-
   useEffect(() => {
     let active = true;
 
     const hydratePortfolio = async () => {
-      const [healthRes, profileRes, projectsRes, experienceRes] =
-        await Promise.allSettled([
-          api.getHealth(),
-          api.getProfile(),
-          api.getProjects(),
-          api.getExperience(),
-        ]);
+      const [
+        healthRes,
+        profileRes,
+        projectsRes,
+        experienceRes,
+        educationRes,
+        certificatesRes,
+      ] = await Promise.allSettled([
+        api.getHealth(),
+        api.getProfile(),
+        api.getProjects(),
+        api.getExperience(),
+        api.getEducation(),
+        api.getCertificates(),
+      ]);
 
       if (!active) return;
 
@@ -165,6 +166,40 @@ function App() {
         experienceRes.value.data?.length
       ) {
         setExperiences(experienceRes.value.data);
+      }
+
+      if (
+        educationRes.status === 'fulfilled' &&
+        educationRes.value.data?.length
+      ) {
+        setEducation(
+          educationRes.value.data.map((item) => {
+            const fallback = FALLBACK_EDUCATION.find(
+              (f) =>
+                f.degree === item.degree ||
+                f.institution === item.institution,
+            );
+            return fallback ? { ...fallback, ...item } : item;
+          }),
+        );
+      }
+
+      if (
+        certificatesRes.status === 'fulfilled' &&
+        certificatesRes.value.data?.length
+      ) {
+        setCertificates(
+          certificatesRes.value.data.map((item) => {
+            const fallback = FALLBACK_CERTIFICATES.find(
+              (f) =>
+                (item.issuer.toLowerCase().includes('nptel') &&
+                  f.issuer.toLowerCase().includes('nptel')) ||
+                (item.issuer.toLowerCase().includes('flyrank') &&
+                  f.issuer.toLowerCase().includes('flyrank')),
+            );
+            return fallback ? { ...fallback, ...item } : item;
+          }),
+        );
       }
     };
 
@@ -271,16 +306,6 @@ function App() {
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   }, [profile.resumeUrl, showToast]);
 
-  const handleCheckHealthWithToast = useCallback(async () => {
-    const ok = await checkHealth();
-    showToast(
-      ok
-        ? 'Backend API & PostgreSQL are online.'
-        : 'Backend offline — static portfolio snapshot active.',
-    );
-    return ok;
-  }, [checkHealth, showToast]);
-
   const handleQuickJumpSkill = useCallback((skillName: string) => {
     setSelectedSkill(skillName);
     document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
@@ -341,7 +366,6 @@ function App() {
 
             <ContactSection
               profile={profile}
-              dataSource={dataSource}
               onCopyEmail={handleCopyEmail}
               onDownloadResume={handleDownloadResume}
               onToast={showToast}
@@ -349,7 +373,6 @@ function App() {
 
             <Footer
               profile={profile}
-              dataSource={dataSource}
               onOpenPalette={() => setPaletteOpen(true)}
             />
           </div>
@@ -375,7 +398,6 @@ function App() {
           profile={profile}
           onSelectProject={setActiveProject}
           onCopyEmail={handleCopyEmail}
-          onCheckHealth={() => void handleCheckHealthWithToast()}
           onToggleTheme={toggleTheme}
         />
       )}

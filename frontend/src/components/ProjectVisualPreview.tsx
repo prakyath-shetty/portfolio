@@ -17,13 +17,13 @@ const CHROME_META: Record<
     label: 'Interface & Architecture Preview',
   },
   'cryptocurrency-portfolio-tracker': {
-    path: 'crypto-tracker://markets · coingecko-rest',
-    badge: 'REACT · EXPRESS · POSTGRES',
+    path: 'crypto-track://markets · coingecko-proxy',
+    badge: 'HTML/JS · EXPRESS · POSTGRES',
     label: 'Market & Portfolio Preview',
   },
   'usage-metering-billing-system': {
-    path: 'metering-api://POST /api/v1/usage-events',
-    badge: 'HMAC-SHA256 · IDEMPOTENT',
+    path: 'metering-api://POST /generate',
+    badge: 'IDEMPOTENT · QUOTA 429',
     label: 'Backend Pipeline Preview',
   },
 };
@@ -128,7 +128,7 @@ function AerisGraphic() {
           AI Triage &amp; Resources
         </text>
         <text x="322" y="164" fill="#94a3b8" fontSize="8.5" fontFamily="monospace">
-          Ollama · Leaflet · MongoDB
+          Ollama · Geoapify · MongoDB
         </text>
 
         {/* Bottom overlay tags */}
@@ -192,7 +192,7 @@ function CryptoGraphic() {
           PORTFOLIO MARKET TRACKER
         </text>
         <text x="34" y="57" fill="#f8fafc" fontSize="12" fontWeight="700">
-          CoinGecko REST Sync · PostgreSQL
+          CoinGecko Proxy · PostgreSQL · Resend
         </text>
 
         {/* Grid lines */}
@@ -255,9 +255,9 @@ function MeteringGraphic() {
       >
         {/* Pipeline stages */}
         {[
-          { x: 18, title: '01 INGEST', sub: 'Usage Event', border: 'rgba(96, 165, 250, 0.45)' },
-          { x: 132, title: '02 VERIFY', sub: 'HMAC-SHA256', border: 'rgba(52, 211, 153, 0.45)' },
-          { x: 246, title: '03 GUARD', sub: 'Idempotency', border: 'rgba(34, 211, 238, 0.45)' },
+          { x: 18, title: '01 METER', sub: 'POST /generate', border: 'rgba(96, 165, 250, 0.45)' },
+          { x: 132, title: '02 QUOTA', sub: '429 Guard', border: 'rgba(52, 211, 153, 0.45)' },
+          { x: 246, title: '03 DEDUPE', sub: 'Idempotency', border: 'rgba(34, 211, 238, 0.45)' },
           { x: 360, title: '04 BILLING', sub: 'PostgreSQL', border: 'rgba(168, 85, 247, 0.45)' },
         ].map((stage, i) => (
           <g key={stage.title}>
@@ -298,14 +298,14 @@ function MeteringGraphic() {
           stroke="rgba(34, 211, 238, 0.24)"
         />
         <text x="34" y="124" fill="#64748b" fontSize="9" fontFamily="monospace">
-          // Webhook Signature &amp; Idempotency Verification
+          // Idempotent Usage Metering &amp; Quota Billing
         </text>
         <text x="34" y="146" fill="#c084fc" fontSize="10" fontFamily="monospace">
-          POST <tspan fill="#e2e8f0">/api/v1/webhooks/usage</tspan>{' '}
+          POST <tspan fill="#e2e8f0">/generate</tspan>{' '}
           <tspan fill="#34d399">→ 200 OK</tspan>
         </text>
         <text x="34" y="168" fill="#94a3b8" fontSize="9.5" fontFamily="monospace">
-          {'{ "signature": "hmac-sha256", "idempotencyKey": "checked" }'}
+          {'{ "idempotencyKey": "checked", "quotaStatus": "within_limit" }'}
         </text>
         <text x="34" y="190" fill="#22d3ee" fontSize="9.5" fontFamily="monospace">
           container: docker-compose · postgres · express-api

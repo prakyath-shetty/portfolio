@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { MouseEvent } from 'react';
+import { matchesExactSkill } from '../data/portfolioData';
 import type { EnrichedProject } from '../types/portfolio';
 import { ArrowUpRightIcon, SearchIcon } from './Icons';
 import ProjectVisualPreview from './ProjectVisualPreview';
@@ -47,11 +48,9 @@ export default function Projects({
 
     return projects.filter((project) => {
       if (selectedSkill) {
-        const needle = selectedSkill.toLowerCase();
-        const matchesTech = project.technologies.some((tech) => {
-          const t = tech.name.toLowerCase();
-          return t === needle || t.includes(needle) || needle.includes(t);
-        });
+        const matchesTech = project.technologies.some((tech) =>
+          matchesExactSkill(tech.name, selectedSkill),
+        );
         if (!matchesTech) return false;
       }
 
@@ -323,9 +322,10 @@ export default function Projects({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div className="project-tags-row">
                     {project.technologies.map((tech) => {
-                      const isMatch =
+                      const isMatch = Boolean(
                         selectedSkill &&
-                        tech.name.toLowerCase().includes(selectedSkill.toLowerCase());
+                          matchesExactSkill(tech.name, selectedSkill),
+                      );
                       return (
                         <span
                           key={tech.id}
@@ -347,26 +347,39 @@ export default function Projects({
                       <ArrowUpRightIcon size={14} />
                     </button>
 
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="aurora-project-link"
-                      >
-                        GitHub ↗
-                      </a>
-                    ) : (
-                      <span
-                        style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.68rem',
-                          color: 'var(--text-muted)',
-                        }}
-                      >
-                        Source on request
-                      </span>
-                    )}
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center', flexWrap: 'wrap' }}>
+                      {project.demoUrl && (
+                        <a
+                          href={project.demoUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="aurora-project-link"
+                        >
+                          Live App ↗
+                        </a>
+                      )}
+
+                      {project.githubUrl ? (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="aurora-project-link"
+                        >
+                          GitHub ↗
+                        </a>
+                      ) : project.isPrivateRepo ? (
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.68rem',
+                            color: 'var(--text-muted)',
+                          }}
+                        >
+                          Private Repository
+                        </span>
+                      ) : null}
+                    </div>
                   </div>
                 </div>
               </article>

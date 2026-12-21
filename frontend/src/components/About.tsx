@@ -34,51 +34,6 @@ function mapInterestToTrack(interest: string): string {
   return 'backend-engineering';
 }
 
-function parseTopicNode(raw: string): {
-  title: string;
-  subItems: string[];
-  glyph: string;
-  jumpKeyword: string;
-} {
-  const parenMatch = /^([^(]+)\(([^)]+)\)$/.exec(raw.trim());
-  const rawTitle = parenMatch ? parenMatch[1].trim() : raw.trim();
-  const hasCommaList = !parenMatch && raw.includes(',');
-  const subItems = parenMatch
-    ? parenMatch[2]
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean)
-    : hasCommaList
-      ? raw
-          .split(',')
-          .map((s) => s.trim())
-          .filter(Boolean)
-      : [];
-
-  const cleanWords = rawTitle
-    .replaceAll(',', ' ')
-    .replaceAll('&', ' ')
-    .replaceAll('/', ' ')
-    .split(/\s+/)
-    .filter(Boolean);
-
-  const title = hasCommaList
-    ? `${cleanWords[0] ?? 'Systems'} & Networking`
-    : rawTitle;
-
-  const glyph =
-    cleanWords.length >= 2
-      ? `${cleanWords[0][0]}${cleanWords[1][0]}`.toUpperCase()
-      : rawTitle.slice(0, 2).toUpperCase();
-
-  return {
-    title,
-    subItems,
-    glyph,
-    jumpKeyword: cleanWords[0] ?? rawTitle,
-  };
-}
-
 export default function About({ onQuickJumpSkill }: AboutProps) {
   const [narrativeTab, setNarrativeTab] = useState<NarrativeTab>('story');
   const [activeTrackId, setActiveTrackId] = useState(CAREER_FOCUS_TRACKS[0].id);
@@ -137,7 +92,7 @@ export default function About({ onQuickJumpSkill }: AboutProps) {
         </div>
       </div>
 
-      {/* Clean 2-Column Bento: Narrative + Core Interests */}
+      {/* 2-Column Bento: Concise Narrative + Interests */}
       <div className="about-two-col">
         <div className="aurora-inner-box about-story-card">
           <div className="aurora-prose about-prose-panel">
@@ -179,7 +134,7 @@ export default function About({ onQuickJumpSkill }: AboutProps) {
           </div>
 
           <div className="about-card-footer">
-            <span>Select any interest to switch focus track below.</span>
+            <span>Select an interest to preview its engineering track below.</span>
             <a href="#projects" className="aurora-project-link">
               View Projects
               <ArrowUpRightIcon size={12} />
@@ -188,7 +143,7 @@ export default function About({ onQuickJumpSkill }: AboutProps) {
         </div>
       </div>
 
-      {/* Clean Interactive Career Direction Explorer */}
+      {/* Interactive Career Direction Explorer */}
       <div className="aurora-inner-box">
         <div
           className="career-tabs-grid"
@@ -234,55 +189,38 @@ export default function About({ onQuickJumpSkill }: AboutProps) {
 
               <div className="eco-nodes-list">
                 {group.items.map((item) => {
-                  const node = parseTopicNode(item);
-                  const hasSubModules = node.subItems.length > 0;
+                  const hasSubItems = Boolean(item.subItems?.length);
+                  const canJump = Boolean(item.projectSkill && onQuickJumpSkill);
 
                   return (
                     <div
-                      key={item}
-                      className={`eco-node-card${hasSubModules ? ' expanded' : ''}`}
+                      key={item.title}
+                      className={`eco-node-card${hasSubItems ? ' expanded' : ''}`}
                     >
                       <div className="eco-node-top">
-                        <button
-                          type="button"
-                          className="eco-node-main"
-                          onClick={() => {
-                            if (onQuickJumpSkill) {
-                              onQuickJumpSkill(node.jumpKeyword);
-                            }
-                          }}
-                        >
-                          <span className="eco-node-glyph">{node.glyph}</span>
-                          <span className="eco-node-title">{node.title}</span>
-                        </button>
+                        <div className="eco-node-main">
+                          <span className="eco-node-glyph">{item.glyph}</span>
+                          <span className="eco-node-title">{item.title}</span>
+                        </div>
 
-                        {onQuickJumpSkill && (
+                        {canJump && (
                           <button
                             type="button"
                             className="eco-jump-btn"
-                            onClick={() => onQuickJumpSkill(node.jumpKeyword)}
-                            aria-label={`Inspect ${node.title} in Skills`}
+                            onClick={() => onQuickJumpSkill?.(item.projectSkill!)}
+                            aria-label={`Filter projects using ${item.projectSkill}`}
                           >
                             <ArrowUpRightIcon size={12} />
                           </button>
                         )}
                       </div>
 
-                      {hasSubModules && (
+                      {item.subItems && item.subItems.length > 0 && (
                         <div className="eco-submodules-row">
-                          {node.subItems.map((sub) => (
-                            <button
-                              key={sub}
-                              type="button"
-                              className="eco-sub-pill"
-                              onClick={() => {
-                                if (onQuickJumpSkill) {
-                                  onQuickJumpSkill(sub.split(' ')[0]);
-                                }
-                              }}
-                            >
+                          {item.subItems.map((sub) => (
+                            <span key={sub} className="eco-sub-pill">
                               {sub}
-                            </button>
+                            </span>
                           ))}
                         </div>
                       )}

@@ -9,7 +9,6 @@ interface CommandPaletteProps {
   profile: Profile;
   onSelectProject: (project: EnrichedProject) => void;
   onCopyEmail: () => void;
-  onCheckHealth: () => void;
   onToggleTheme: () => void;
 }
 
@@ -29,11 +28,11 @@ export default function CommandPalette({
   profile,
   onSelectProject,
   onCopyEmail,
-  onCheckHealth,
   onToggleTheme,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
+  const dialogRef = useRef<HTMLDialogElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const items = useMemo<PaletteItem[]>(() => {
@@ -44,12 +43,12 @@ export default function CommandPalette({
     const sections: PaletteItem[] = [
       { id: 'sec-home', label: '01_HOME · Hero & Overview', group: 'Section', hint: '#home', keywords: 'home hero', action: () => scrollTo('home') },
       { id: 'sec-about', label: '02_ABOUT · Bio & Career Direction', group: 'Section', hint: '#about', keywords: 'about career java devops backend', action: () => scrollTo('about') },
-      { id: 'sec-projects', label: '03_PROJECTS · Selected Projects & Case Studies', group: 'Section', hint: '#projects', keywords: 'projects aeris crypto billing', action: () => scrollTo('projects') },
-      { id: 'sec-skills', label: '04_STACK · Skills & Learning Roadmap', group: 'Section', hint: '#skills', keywords: 'skills stack roadmap', action: () => scrollTo('skills') },
-      { id: 'sec-exp', label: '05_EXPERIENCE · FlyRankAI Internship', group: 'Section', hint: '#experience', keywords: 'experience flyrankai', action: () => scrollTo('experience') },
-      { id: 'sec-edu', label: '06_EDUCATION · DSCE, PUC & SSLC', group: 'Section', hint: '#education', keywords: 'education dsce puc sslc', action: () => scrollTo('education') },
-      { id: 'sec-certs', label: '07_CERTIFICATIONS & Ongoing Learning', group: 'Section', hint: '#certificates', keywords: 'certificates docker nptel aws striver', action: () => scrollTo('certificates') },
-      { id: 'sec-contact', label: '08_CONTACT · Reach Out', group: 'Section', hint: '#contact', keywords: 'contact email resume', action: () => scrollTo('contact') },
+      { id: 'sec-exp', label: '03_EXPERIENCE · FlyRankAI Internship', group: 'Section', hint: '#experience', keywords: 'experience flyrankai', action: () => scrollTo('experience') },
+      { id: 'sec-edu', label: '04_EDUCATION · DSCE, PUC & SSLC', group: 'Section', hint: '#education', keywords: 'education dsce puc sslc', action: () => scrollTo('education') },
+      { id: 'sec-projects', label: '05_PROJECTS · Case Studies & Architecture', group: 'Section', hint: '#projects', keywords: 'projects aeris crypto billing', action: () => scrollTo('projects') },
+      { id: 'sec-skills', label: '06_STACK · Core Stack & Roadmap', group: 'Section', hint: '#skills', keywords: 'skills stack roadmap', action: () => scrollTo('skills') },
+      { id: 'sec-certs', label: '07_CERTIFICATIONS · FlyRankAI & NPTEL', group: 'Section', hint: '#certificates', keywords: 'certificates nptel flyrankai', action: () => scrollTo('certificates') },
+      { id: 'sec-contact', label: '08_CONTACT · Connect & Inquiries', group: 'Section', hint: '#contact', keywords: 'contact email resume', action: () => scrollTo('contact') },
     ];
 
     const projectItems: PaletteItem[] = projects.map((project) => ({
@@ -91,18 +90,23 @@ export default function CommandPalette({
             },
           ]
         : []),
-      {
-        id: 'act-health',
-        label: 'Check Backend Health (/api/v1/health)',
-        group: 'System',
-        hint: 'API',
-        keywords: 'health api status',
-        action: onCheckHealth,
-      },
+      ...(profile.linkedinUrl
+        ? [
+            {
+              id: 'act-linkedin',
+              label: 'Open LinkedIn Profile',
+              group: 'External',
+              hint: 'LinkedIn',
+              keywords: 'linkedin profile',
+              action: () =>
+                window.open(profile.linkedinUrl ?? '', '_blank', 'noreferrer'),
+            },
+          ]
+        : []),
     ];
 
     return [...projectItems, ...quickActions, ...sections];
-  }, [projects, profile, onSelectProject, onCopyEmail, onCheckHealth, onToggleTheme]);
+  }, [projects, profile, onSelectProject, onCopyEmail, onToggleTheme]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -116,47 +120,35 @@ export default function CommandPalette({
   }, [items, query]);
 
   useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
     if (open) {
+      if (!dialog.open) {
+        dialog.showModal();
+      }
       inputRef.current?.focus();
+    } else if (dialog.open) {
+      dialog.close();
     }
   }, [open]);
 
-  useEffect(() => {
-    if (!open) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      } else if (event.key === 'ArrowDown') {
-        event.preventDefault();
-        setActiveIndex((prev) => (filtered.length ? (prev + 1) % filtered.length : 0));
-      } else if (event.key === 'ArrowUp') {
-        event.preventDefault();
-        setActiveIndex((prev) =>
-          filtered.length ? (prev - 1 + filtered.length) % filtered.length : 0,
-        );
-      } else if (event.key === 'Enter' && filtered[activeIndex]) {
-        event.preventDefault();
-        filtered[activeIndex].action();
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [open, filtered, activeIndex, onClose]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="modal-backdrop"
-      role="dialog"
-      aria-modal="true"
+    <dialog
+      ref={dialogRef}
+      className="native-dialog palette-dialog"
       aria-label="Command palette"
-      onClick={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) {
+          onClose();
+        }
+      }}
     >
-      <div className="palette-box" onClick={(e) => e.stopPropagation()}>
+      <div className="palette-box">
         <div className="palette-input-wrap">
           <SearchIcon size={16} style={{ color: 'var(--text-muted)' }} />
           <input
@@ -168,6 +160,25 @@ export default function CommandPalette({
             onChange={(e) => {
               setQuery(e.target.value);
               setActiveIndex(0);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                setActiveIndex((prev) =>
+                  filtered.length ? (prev + 1) % filtered.length : 0,
+                );
+              } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                setActiveIndex((prev) =>
+                  filtered.length
+                    ? (prev - 1 + filtered.length) % filtered.length
+                    : 0,
+                );
+              } else if (event.key === 'Enter' && filtered[activeIndex]) {
+                event.preventDefault();
+                filtered[activeIndex].action();
+                onClose();
+              }
             }}
           />
           <button
@@ -207,6 +218,6 @@ export default function CommandPalette({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

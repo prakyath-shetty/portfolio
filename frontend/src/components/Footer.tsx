@@ -1,17 +1,12 @@
-import type { DataSourceMode, Profile } from '../types/portfolio';
+import type { Profile } from '../types/portfolio';
 import { ArrowUpRightIcon } from './Icons';
 
 interface FooterProps {
   profile: Profile;
-  dataSource: DataSourceMode;
   onOpenPalette: () => void;
 }
 
-export default function Footer({
-  profile,
-  dataSource,
-  onOpenPalette,
-}: FooterProps) {
+export default function Footer({ profile, onOpenPalette }: FooterProps) {
   return (
     <footer className="aurora-card">
       <div className="aurora-footer-card">
@@ -30,14 +25,7 @@ export default function Footer({
             Quick Jump <kbd className="kbd-badge">Ctrl K</kbd>
           </button>
 
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'var(--text-muted)' }}>
-            {dataSource === 'live' ? 'API: ONLINE' : 'STATUS: READY'}
-          </span>
-
-          <a
-            href="#home"
-            className="aurora-project-link"
-          >
+          <a href="#home" className="aurora-project-link">
             Top
             <ArrowUpRightIcon size={13} />
           </a>

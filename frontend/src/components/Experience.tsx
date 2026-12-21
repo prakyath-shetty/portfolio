@@ -49,14 +49,14 @@ function formatDateRange(exp: Experience): string {
   const start = new Date(exp.startDate);
   const startLabel = Number.isNaN(start.getTime())
     ? exp.startDate
-    : start.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    : start.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   if (exp.isCurrent || !exp.endDate) {
     return `${startLabel} — Present`;
   }
   const end = new Date(exp.endDate);
   const endLabel = Number.isNaN(end.getTime())
     ? exp.endDate
-    : end.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
+    : end.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
   return `${startLabel} — ${endLabel}`;
 }
 

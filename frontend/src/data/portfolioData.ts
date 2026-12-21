@@ -10,15 +10,11 @@ import type {
   Skill,
 } from '../types/portfolio';
 
-/**
- * EDITABLE CONTACT & LINKS CONFIGURATION
- * Replace placeholder values below with your actual links and resume path when ready.
- */
 export const EDITABLE_LINKS = {
-  emailPlaceholder: 'your-email@example.com',
-  githubUrl: 'https://github.com/prakyath-shetty', // Update if different
-  linkedinUrl: '', // e.g. 'https://www.linkedin.com/in/your-handle'
-  resumeUrl: '', // e.g. '/resume.pdf' placed in frontend/public/
+  email: 'gprakyathsshetty@gmail.com',
+  githubUrl: 'https://github.com/prakyath-shetty',
+  linkedinUrl: 'https://www.linkedin.com/in/g-prakyath-s-shetty-ab4519395',
+  resumeUrl: '', // Place resume.pdf inside frontend/public/ and set '/resume.pdf' when ready
 };
 
 export const ACADEMIC_STATUS = {
@@ -34,29 +30,26 @@ export const ACADEMIC_STATUS = {
 export const FALLBACK_PROFILE: Profile = {
   id: 1,
   name: 'G. Prakyath S. Shetty',
-  headline: 'Java Full-Stack Developer | Backend Engineering | DevOps Enthusiast',
-  bio: 'An aspiring Java Full-Stack Developer focused on Backend Engineering, Cloud Computing and DevOps. I build practical software applications while continuously strengthening my skills in Java, Spring Boot, REST APIs, databases, Docker and cloud technologies.',
+  headline: 'Full-Stack Developer | Backend & DevOps Enthusiast',
+  bio: 'Information Science & Engineering undergraduate at DSCE, Bengaluru (Class of 2028) building REST APIs, multi-tenant billing backends, and real-time incident platforms using Java, Spring Boot, Node.js, and PostgreSQL.',
   location: 'Karnataka, India',
-  email: EDITABLE_LINKS.emailPlaceholder,
+  email: EDITABLE_LINKS.email,
   phone: null,
   githubUrl: EDITABLE_LINKS.githubUrl,
-  linkedinUrl: EDITABLE_LINKS.linkedinUrl || null,
+  linkedinUrl: EDITABLE_LINKS.linkedinUrl,
   resumeUrl: EDITABLE_LINKS.resumeUrl || null,
   profileImageUrl: null,
 };
 
 export const ABOUT_PARAGRAPHS: string[] = [
-  'I am an Information Science and Engineering undergraduate at Dayananda Sagar College of Engineering, Bengaluru.',
-  'I am passionate about software development, particularly Java Full-Stack Development, Backend Engineering and DevOps.',
-  'My development journey started with programming and web technologies, where I gained experience building applications using JavaScript, React, Node.js and databases.',
-  'I am now focusing on strengthening my Java and Spring Boot expertise while developing a deeper understanding of backend architecture, cloud infrastructure, containerization and automation.',
-  'I believe in learning by building real-world projects and continuously improving my engineering skills.',
+  'Information Science and Engineering undergraduate at Dayananda Sagar College of Engineering, Bengaluru (Class of 2028), focused on Full-Stack Development, Backend Engineering, and DevOps.',
+  'I started by building web applications and REST backends with JavaScript, Node.js, Express, PostgreSQL, and MongoDB, and am now deepening my backend engineering in Java 21, Spring Boot 4, containerization, and cloud fundamentals.',
+  'I learn through end-to-end engineering projects—moving systems cleanly across database schemas, real-time sockets, authentication layers, and container workflows.',
 ];
 
 export const PROFESSIONAL_OBJECTIVE = [
-  'I am an Information Science and Engineering undergraduate passionate about building scalable backend systems, full-stack web applications and reliable software infrastructure.',
-  'My primary career direction is Java Full-Stack Development, Backend Engineering and DevOps.',
-  'I enjoy developing practical applications, understanding how systems communicate and building software that is maintainable, secure and scalable.',
+  'Aiming for Backend Engineering and Java Full-Stack roles where maintainable APIs, structured data integrity, and reliable deployment workflows matter.',
+  'Currently advancing practical experience across Java 21, Spring Boot, PostgreSQL, MongoDB, Docker, and cloud infrastructure.',
 ];
 
 export const PROFESSIONAL_INTERESTS: string[] = [
@@ -112,10 +105,6 @@ export const SKILL_TIERS = {
     'Grafana',
     'CI/CD automation',
   ],
-  notes: [
-    'Completed an Apna College Docker course; able to independently build Docker images and run containers (Docker Compose at a basic level).',
-    "Currently following Striver's A2Z DSA roadmap and practicing Data Structures & Algorithms using Java.",
-  ],
 };
 
 export const CAREER_FOCUS_TRACKS: CareerFocusTrack[] = [
@@ -124,29 +113,33 @@ export const CAREER_FOCUS_TRACKS: CareerFocusTrack[] = [
     title: 'Java Full-Stack Development',
     subtitle: 'Backend Core + Modern Frontend',
     summary:
-      'Strengthening object-oriented engineering in Java 21 and Spring Boot paired with clean React.js and TypeScript interfaces.',
+      'Building Spring Boot services in Java 21 alongside structured React and TypeScript interfaces.',
     groups: [
       {
         label: 'Java & Spring Ecosystem Focus',
         items: [
-          'Java 21 & Core Java',
-          'OOP & Collections Framework',
-          'Exception Handling & Multithreading',
-          'Spring Boot & Spring MVC',
-          'Spring Data JPA & Hibernate',
-          'Spring Security & JWT Auth',
-          'REST API Development',
-          'Microservices Architecture',
-          'Maven, JUnit & Mockito',
+          { title: 'Java 21 & Core Java', glyph: 'JV', projectSkill: 'Java 21' },
+          { title: 'OOP & Collections Framework', glyph: 'OO' },
+          { title: 'Exception Handling & Multithreading', glyph: 'EH' },
+          { title: 'Spring Boot & Spring MVC', glyph: 'SB', projectSkill: 'Spring Boot 4' },
+          { title: 'Spring Data JPA & Hibernate', glyph: 'JP' },
+          { title: 'Spring Security & JWT Auth', glyph: 'JW', projectSkill: 'JWT' },
+          { title: 'REST API Development', glyph: 'RS', projectSkill: 'REST APIs' },
+          { title: 'Microservices Architecture', glyph: 'MS' },
+          {
+            title: 'Build & Testing Tooling',
+            glyph: 'MV',
+            subItems: ['Maven', 'JUnit', 'Mockito'],
+          },
         ],
       },
       {
         label: 'Frontend Stack',
         items: [
-          'HTML5 & CSS3',
-          'JavaScript & TypeScript',
-          'React.js',
-          'Responsive Web Design',
+          { title: 'HTML5 & CSS3', glyph: 'HT', projectSkill: 'HTML5' },
+          { title: 'JavaScript & TypeScript', glyph: 'TS', projectSkill: 'TypeScript' },
+          { title: 'React.js', glyph: 'RE', projectSkill: 'React' },
+          { title: 'Responsive Web Design', glyph: 'UI' },
         ],
       },
     ],
@@ -156,30 +149,30 @@ export const CAREER_FOCUS_TRACKS: CareerFocusTrack[] = [
     title: 'Backend Engineering',
     subtitle: 'APIs, Data Integrity & System Design',
     summary:
-      'Designing structured APIs, relational and NoSQL schemas, authentication flows, real-time messaging, and resilient error handling.',
+      'Designing structured REST APIs, relational and NoSQL schemas, auth workflows, real-time sockets, and idempotent billing services.',
     groups: [
       {
         label: 'Architecture & Security',
         items: [
-          'RESTful API Design',
-          'Backend Architecture',
-          'Authentication & Authorization',
-          'JWT & RBAC',
-          'API Security & Error Handling',
-          'Logging & Monitoring',
-          'WebSockets & Real-Time Events',
-          'Caching & System Design',
-          'Microservices',
+          { title: 'RESTful API Design', glyph: 'AP', projectSkill: 'REST APIs' },
+          { title: 'Backend Architecture', glyph: 'BA', projectSkill: 'Express.js' },
+          { title: 'Authentication & Authorization', glyph: 'AU' },
+          { title: 'JWT & RBAC', glyph: 'RB', projectSkill: 'JWT' },
+          { title: 'API Security & Validation', glyph: 'SC' },
+          { title: 'WebSockets & Real-Time Events', glyph: 'WS', projectSkill: 'STOMP / WebSockets' },
+          { title: 'Idempotency & Webhooks', glyph: 'ID' },
+          { title: 'Caching & System Design', glyph: 'SD' },
         ],
       },
       {
-        label: 'Databases & Performance',
+        label: 'Databases & Persistence',
         items: [
-          'Database Design',
-          'PostgreSQL & SQL',
-          'MongoDB (NoSQL)',
-          'Query Optimization',
-          'API Integration',
+          { title: 'Database Design', glyph: 'DD' },
+          { title: 'PostgreSQL & SQL', glyph: 'PG', projectSkill: 'PostgreSQL' },
+          { title: 'MongoDB (NoSQL)', glyph: 'MG', projectSkill: 'MongoDB' },
+          { title: 'SQLite', glyph: 'SQ' },
+          { title: 'Query Optimization', glyph: 'QO' },
+          { title: 'External API Integration', glyph: 'EI' },
         ],
       },
     ],
@@ -189,24 +182,41 @@ export const CAREER_FOCUS_TRACKS: CareerFocusTrack[] = [
     title: 'DevOps & Cloud Engineering',
     subtitle: 'Containers, AWS & Automation Roadmap',
     summary:
-      'Building practical foundations in containerization, Linux networking, AWS cloud infrastructure, CI/CD, and observability.',
+      'Applying Docker containerization in projects while building cloud, orchestration, CI/CD, and observability skills.',
     groups: [
       {
         label: 'Containers, Cloud & Orchestration',
         items: [
-          'Docker (Images, Containers, Dockerfile, Compose, Hub)',
-          'AWS (IAM, EC2, S3, VPC, RDS, ALB, Auto Scaling, Route 53, ECR, ECS, EKS, CloudWatch)',
-          'Kubernetes (Pods, Deployments, Services, ConfigMaps, Secrets, Helm)',
+          {
+            title: 'Docker',
+            glyph: 'DK',
+            subItems: ['Images', 'Containers', 'Dockerfile', 'Compose', 'Hub'],
+            projectSkill: 'Docker',
+          },
+          {
+            title: 'AWS',
+            glyph: 'AW',
+            subItems: ['IAM', 'EC2', 'S3', 'VPC', 'RDS', 'ALB', 'Auto Scaling', 'Route 53', 'ECR', 'ECS', 'EKS', 'CloudWatch'],
+          },
+          {
+            title: 'Kubernetes',
+            glyph: 'K8',
+            subItems: ['Pods', 'Deployments', 'Services', 'ConfigMaps', 'Secrets', 'Helm'],
+          },
         ],
       },
       {
         label: 'CI/CD, IaC, Monitoring & Linux',
         items: [
-          'GitHub Actions & Jenkins',
-          'Terraform & Ansible',
-          'Prometheus & Grafana',
-          'Linux, Bash, SSH, DNS, HTTP/HTTPS, TCP/IP',
-          'Git Branching & Pull Requests',
+          { title: 'GitHub Actions & Jenkins', glyph: 'CI' },
+          { title: 'Terraform & Ansible', glyph: 'IA' },
+          { title: 'Prometheus & Grafana', glyph: 'OB' },
+          {
+            title: 'Linux & Networking',
+            glyph: 'LN',
+            subItems: ['Linux', 'Bash', 'SSH', 'DNS', 'HTTP/HTTPS', 'TCP/IP'],
+          },
+          { title: 'Git Branching & Pull Requests', glyph: 'GT' },
         ],
       },
     ],
@@ -246,9 +256,9 @@ export const FALLBACK_EXPERIENCE: Experience[] = [
     role: 'Backend AI Engineering Intern',
     description:
       'Gained hands-on backend engineering and REST API development experience, focusing on backend application logic, API design, and structured data management.',
-    startDate: '',
+    startDate: '2026-06-01',
     endDate: null,
-    isCurrent: false,
+    isCurrent: true,
     sortOrder: 1,
   },
 ];
@@ -263,7 +273,7 @@ export const FALLBACK_EDUCATION: Education[] = [
     endDate: '2028-01-01',
     grade: '3rd Year · 5th Semester (Expected 2028)',
     description:
-      'Currently pursuing B.E. in Information Science and Engineering with focus on Java Full-Stack Development, Backend Engineering, Databases, and DevOps.',
+      'Currently pursuing B.E. in Information Science and Engineering with focus on Full-Stack Development, Backend Engineering, Databases, and DevOps.',
     sortOrder: 1,
   },
   {
@@ -271,8 +281,8 @@ export const FALLBACK_EDUCATION: Education[] = [
     institution: 'Pre-University College (PUC)',
     degree: 'Pre-University Course (12th)',
     field: 'Science & Mathematics',
-    startDate: null,
-    endDate: null,
+    startDate: '2022-01-01',
+    endDate: '2024-01-01',
     grade: '94.67%',
     description: 'Completed Pre-University Course with 94.67% aggregate.',
     sortOrder: 2,
@@ -283,7 +293,7 @@ export const FALLBACK_EDUCATION: Education[] = [
     degree: 'SSLC (10th Standard)',
     field: null,
     startDate: null,
-    endDate: null,
+    endDate: '2022-01-01',
     grade: '96.48%',
     description: 'Completed SSLC examination with 96.48% aggregate.',
     sortOrder: 3,
@@ -295,25 +305,31 @@ export const FALLBACK_CERTIFICATES: Certificate[] = [
     id: 1,
     name: 'Backend AI Engineering Internship Certificate',
     issuer: 'FlyRankAI',
-    issueDate: null,
-    credentialUrl: null,
+    issueDate: '2026-09-07',
+    credentialUrl: null, // Verification URL (https://internship.flyrank.ai/verify) awaiting confirmation
     certificateUrl: null,
     description:
-      'Internship completion certificate focused on backend engineering and REST API development.',
+      'Certificate of Completion for the Backend AI Engineering Internship Program (ID: FR-D11-3BCCE-3F287 · Issued Sep 7, 2026).',
     sortOrder: 1,
-    status: 'Completed',
+    badgeText: 'Issued Sep 2026',
+    periodLabel: 'ID: FR-D11-3BCCE-3F287',
+    credentialNote: 'Verification portal confirmation pending',
+    topics: ['Backend Engineering', 'REST API Development', 'Structured Data'],
   },
   {
     id: 2,
-    name: 'Database Management Systems',
+    name: 'Database Management System',
     issuer: 'NPTEL · IIT Kharagpur',
-    issueDate: null,
+    issueDate: '2026-09-01',
     credentialUrl: null,
     certificateUrl: null,
     description:
-      'Coursework covering relational database modeling, normalization, SQL querying, transactions, and indexing.',
+      'Elite certification with a consolidated score of 60% (Online Assignments: 23.13/25, Proctored Exam: 36/75 · 8-week course, Jul–Sep 2026).',
     sortOrder: 2,
-    status: 'Completed',
+    badgeText: 'Elite · 60%',
+    periodLabel: 'Jul–Sep 2026 · 8 Weeks',
+    credentialNote: 'Roll No: NPTEL26CS117S352202138',
+    topics: ['Relational Modeling', 'Normalization', 'SQL Querying', 'Transactions & Indexing'],
   },
 ];
 
@@ -329,32 +345,33 @@ export const FALLBACK_PROJECTS: Project[] = [
     title: 'AERIS',
     slug: 'aeris',
     shortDescription:
-      'AI-Powered Disaster Management and Emergency Response System',
+      'AI-Assisted Emergency Response and Incident Support System',
     description:
-      'An ongoing, evolving full-stack disaster management platform designed to connect citizens, emergency responders, and authorities through centralized emergency SOS reporting, incident tracking, and coordinated disaster response.',
+      'Disaster management and emergency response platform enabling citizens to submit GPS-pinned SOS reports and helping authorities coordinate incident triage, resource discovery, and status tracking. Migrated from an initial Node.js/Express server to Java 21 and Spring Boot 4 backed by MongoDB.',
     problem:
-      'During emergencies, fragmented reporting delays rescue coordination, obscures nearby emergency resources, and makes real-time status tracking difficult across citizens and authorities.',
+      'During emergencies, fragmented reporting delays coordination, obscures nearby hospitals/shelters, and makes real-time status tracking difficult across citizens and response authorities.',
     solution:
-      'Built a centralized emergency response platform with GPS-based SOS intake, JWT & role-based dashboards for citizens and authorities, STOMP/WebSocket updates, multilingual support (English, Kannada, Hindi), and AI-assisted incident analysis.',
+      'Built a centralized reporting and coordination system with React/TypeScript/Leaflet maps, multilingual UI (English, Kannada, Hindi), JWT & role-based dashboards, STOMP/SockJS updates, Ollama advisory incident analysis, Geoapify nearby-resource lookup, and Spring Security controls.',
     architecture:
-      'React.js + TypeScript + Vite Frontend → Java 21 + Spring Boot 4 + Maven Backend (REST APIs & STOMP/WebSockets, JWT, Ollama, Leaflet) → MongoDB Persistence.',
-    githubUrl: null,
+      'React 19 + TypeScript + Vite (Leaflet, STOMP/SockJS) → Java 21 + Spring Boot 4 + Spring Security (JWT, Ollama, Geoapify) → MongoDB.',
+    githubUrl: null, // Private repository: prakyath-shetty/AERIS-Disaster-Management-System
     demoUrl: null,
     imageUrl: null,
     featured: true,
-    status: 'ACTIVE · EVOLVING',
+    status: 'ACTIVE',
     sortOrder: 1,
     technologies: [
       { id: 1, projectId: 1, name: 'Java 21', category: 'Backend' },
       { id: 2, projectId: 1, name: 'Spring Boot 4', category: 'Backend' },
-      { id: 3, projectId: 1, name: 'React.js', category: 'Frontend' },
+      { id: 3, projectId: 1, name: 'React', category: 'Frontend' },
       { id: 4, projectId: 1, name: 'TypeScript', category: 'Frontend' },
       { id: 5, projectId: 1, name: 'MongoDB', category: 'Databases' },
-      { id: 6, projectId: 1, name: 'STOMP / WebSockets', category: 'Communication' },
-      { id: 7, projectId: 1, name: 'JWT', category: 'Security' },
-      { id: 8, projectId: 1, name: 'Leaflet', category: 'Maps' },
-      { id: 9, projectId: 1, name: 'Ollama', category: 'AI' },
-      { id: 10, projectId: 1, name: 'Docker', category: 'DevOps' },
+      { id: 6, projectId: 1, name: 'JWT', category: 'Security' },
+      { id: 7, projectId: 1, name: 'STOMP / WebSockets', category: 'Communication' },
+      { id: 8, projectId: 1, name: 'Ollama', category: 'AI' },
+      { id: 9, projectId: 1, name: 'Geoapify', category: 'Maps' },
+      { id: 10, projectId: 1, name: 'Leaflet', category: 'Maps' },
+      { id: 11, projectId: 1, name: 'Docker', category: 'DevOps' },
     ],
   },
   {
@@ -362,29 +379,31 @@ export const FALLBACK_PROJECTS: Project[] = [
     title: 'Cryptocurrency Portfolio Tracker',
     slug: 'cryptocurrency-portfolio-tracker',
     shortDescription:
-      'Full-stack cryptocurrency market and portfolio monitoring application',
+      'CryptoTrack — Unified crypto holdings, live markets, alerts & exchange history platform',
     description:
-      'A full-stack financial technology application designed to help users track cryptocurrency prices, monitor portfolio holdings, and stay updated with market information and crypto news.',
+      'Full-stack cryptocurrency portfolio platform combining holdings monitoring, exchange trade sync, watchlists, price alerts, and market news. Uses a cached CoinGecko backend proxy and PostgreSQL storage on Render with Firebase Auth and Resend email alerts.',
     problem:
-      'Tracking cryptocurrency prices, holdings performance, and relevant market news across separate tools makes portfolio monitoring fragmented.',
+      'Tracking digital asset holdings, exchange trade history, watchlists, and price alerts across disconnected tools makes portfolio monitoring fragmented.',
     solution:
-      'Built a React.js dark-themed dashboard backed by Node.js, Express.js, and PostgreSQL, integrating CoinGecko API data and REST endpoints for portfolio and market tracking.',
+      'Built a dark-themed multi-page web dashboard hosted on Vercel connected to a Node.js and Express REST API on Render with PostgreSQL persistence, cached CoinGecko market endpoints, Firebase authentication, and Resend email alerts.',
     architecture:
-      'React.js Dark UI → Node.js & Express.js REST API + CoinGecko API Integration → PostgreSQL Persistence.',
-    githubUrl: null,
-    demoUrl: null,
+      'HTML5 / CSS3 / JavaScript Client (Vercel) + Firebase Auth → Node.js & Express REST API (Render, CoinGecko Proxy, Resend) → PostgreSQL.',
+    githubUrl: 'https://github.com/prakyath-shetty/crypto-zip-fresh',
+    demoUrl: 'https://crypto-zip-fresh-chi.vercel.app',
     imageUrl: null,
     featured: false,
     status: 'COMPLETED',
     sortOrder: 2,
     technologies: [
-      { id: 11, projectId: 2, name: 'JavaScript', category: 'Languages' },
-      { id: 12, projectId: 2, name: 'React.js', category: 'Frontend' },
-      { id: 13, projectId: 2, name: 'Node.js', category: 'Backend' },
-      { id: 14, projectId: 2, name: 'Express.js', category: 'Backend' },
-      { id: 15, projectId: 2, name: 'PostgreSQL', category: 'Databases' },
-      { id: 16, projectId: 2, name: 'CoinGecko API', category: 'External API' },
-      { id: 17, projectId: 2, name: 'REST APIs', category: 'Backend' },
+      { id: 12, projectId: 2, name: 'HTML5', category: 'Frontend' },
+      { id: 13, projectId: 2, name: 'CSS3', category: 'Frontend' },
+      { id: 14, projectId: 2, name: 'JavaScript', category: 'Languages' },
+      { id: 15, projectId: 2, name: 'Node.js', category: 'Backend' },
+      { id: 16, projectId: 2, name: 'Express.js', category: 'Backend' },
+      { id: 17, projectId: 2, name: 'PostgreSQL', category: 'Databases' },
+      { id: 18, projectId: 2, name: 'Firebase Auth', category: 'Auth' },
+      { id: 19, projectId: 2, name: 'CoinGecko Proxy', category: 'External API' },
+      { id: 20, projectId: 2, name: 'Resend', category: 'Email' },
     ],
   },
   {
@@ -392,27 +411,27 @@ export const FALLBACK_PROJECTS: Project[] = [
     title: 'Usage Metering and Billing System',
     slug: 'usage-metering-billing-system',
     shortDescription:
-      'Backend usage tracking, webhook verification, and usage-based billing engine',
+      'Multi-tenant API usage metering, quota enforcement & usage-based billing backend',
     description:
-      'A backend-focused engineering application designed to track application usage events, enforce idempotent processing, verify webhook signatures with HMAC-SHA256, and support usage-based billing calculations.',
+      'Multi-tenant backend API built with Node.js, Express 5, and PostgreSQL for recording API and token usage events, calculating tiered usage costs, enforcing monthly plan quotas (HTTP 429), handling Idempotency-Key retries, and verifying mock payment webhooks.',
     problem:
-      'Usage-based billing pipelines must handle repeated event deliveries, verify authentic webhooks, and calculate accurate consumption records without duplicate charges.',
+      'Usage-based API billing pipelines must prevent duplicate event charges under retries, enforce Free/Pro monthly request and token quotas, and safeguard webhook subscription transitions.',
     solution:
-      'Implemented RESTful usage event ingestion and billing calculation services in Node.js and Express.js with PostgreSQL persistence, idempotency handling, HMAC-SHA256 webhook signature verification, and Docker support.',
+      'Implemented SQL-migrated PostgreSQL tables (`tenants`, `plans`, `subscriptions`, `usage_events`, `payment_webhook_events`), idempotent request/webhook processing, token-aware cost billing, Docker Compose setup, and automated tests (`node --test`).',
     architecture:
-      'Client / Webhook Producer → Node.js & Express.js API (HMAC-SHA256 Verification + Idempotency) → PostgreSQL Usage & Billing Store (Dockerized).',
-    githubUrl: null,
+      'Tenant Clients → Node.js & Express 5 API (Idempotency-Key + Monthly Quota Check + Signed Mock Webhooks) → PostgreSQL (Dockerized).',
+    githubUrl: 'https://github.com/prakyath-shetty/flyrank-capstone-metering-billing',
     demoUrl: null,
     imageUrl: null,
     featured: false,
     status: 'COMPLETED',
     sortOrder: 3,
     technologies: [
-      { id: 18, projectId: 3, name: 'Node.js', category: 'Backend' },
-      { id: 19, projectId: 3, name: 'Express.js', category: 'Backend' },
-      { id: 20, projectId: 3, name: 'PostgreSQL', category: 'Databases' },
-      { id: 21, projectId: 3, name: 'Docker', category: 'DevOps' },
-      { id: 22, projectId: 3, name: 'REST APIs', category: 'Backend' },
+      { id: 21, projectId: 3, name: 'Node.js', category: 'Backend' },
+      { id: 22, projectId: 3, name: 'Express.js', category: 'Backend' },
+      { id: 23, projectId: 3, name: 'PostgreSQL', category: 'Databases' },
+      { id: 24, projectId: 3, name: 'Docker', category: 'DevOps' },
+      { id: 25, projectId: 3, name: 'REST APIs', category: 'Backend' },
     ],
   },
 ];
@@ -420,6 +439,7 @@ export const FALLBACK_PROJECTS: Project[] = [
 interface ProjectSupplement {
   categoryLabel: string;
   domain: 'Full-Stack' | 'Backend';
+  isPrivateRepo?: boolean;
   features: string[];
   architectureSummary: { label: string; value: string }[];
   architectureNodes: ArchitectureNode[];
@@ -430,18 +450,19 @@ const PROJECT_SUPPLEMENTS: Record<string, ProjectSupplement> = {
   aeris: {
     categoryLabel: 'Full-Stack Development | Backend Engineering | Emergency Management',
     domain: 'Full-Stack',
+    isPrivateRepo: true,
     migrationNote:
-      'Architecture Evolution: Originally built with Node.js and Express.js, the backend has been migrated to Java 21 and Spring Boot 4 (Maven) while retaining the React.js + TypeScript + Vite frontend. Ongoing full-stack project.',
+      'Architecture Evolution: Migrated backend from Node.js/Express to Java 21, Spring Boot 4, and Spring Security with MongoDB persistence while retaining the React + TypeScript + Vite frontend.',
     features: [
-      'Citizen emergency SOS reporting with GPS-based location capture',
-      'Incident tracking, status management & nearby emergency resource discovery',
-      'JWT authentication and role-based access control (Citizen & Authority dashboards)',
-      'Real-time incident notifications via REST APIs and STOMP/WebSockets',
-      'AI-assisted incident analysis (Ollama) and Leaflet mapping',
-      'Multilingual support for English, Kannada, and Hindi with MongoDB persistence',
+      'Citizen SOS reporting with GPS coordinates and interactive Leaflet pin fallback',
+      'Authority/admin dashboard with incident filtering, status updates, and escalation rules',
+      'JWT authentication, role-based access control, and SOS intake rate limiting',
+      'STOMP/SockJS real-time update infrastructure and notification tracking',
+      'Asynchronous Ollama advisory incident analysis and Geoapify nearby resource lookup',
+      'Multilingual citizen UI (English, Kannada, Hindi) backed by MongoDB & JUnit tests',
     ],
     architectureSummary: [
-      { label: 'Frontend', value: 'React · TS · Vite' },
+      { label: 'Frontend', value: 'React 19 · TS · Vite' },
       { label: 'Backend', value: 'Java 21 · Spring Boot 4' },
       { label: 'Database', value: 'MongoDB' },
     ],
@@ -450,17 +471,17 @@ const PROJECT_SUPPLEMENTS: Record<string, ProjectSupplement> = {
         id: 'frontend',
         layer: '01 · FRONTEND',
         title: 'Citizen & Authority UI',
-        tech: 'React.js · TypeScript · Vite · Leaflet',
+        tech: 'React 19 · TypeScript · Vite · Leaflet',
         detail:
-          'Responsive multilingual interface (English, Kannada, Hindi) for SOS reporting, GPS capture, interactive maps, and authority incident dashboards.',
+          'Multilingual UI (English, Kannada, Hindi) for SOS reporting, map pin selection, authority dispatch filters, and STOMP/SockJS updates.',
       },
       {
         id: 'backend',
         layer: '02 · SPRING BOOT API',
-        title: 'Java 21 Service & WebSockets',
-        tech: 'Java 21 · Spring Boot 4 · Maven · JWT · STOMP',
+        title: 'Java 21 Service & Security',
+        tech: 'Java 21 · Spring Boot 4 · JWT · Ollama · Geoapify',
         detail:
-          'Migrated from Node.js/Express to Java 21 & Spring Boot 4; handles JWT & RBAC security, incident workflows, STOMP/WebSocket notifications, and Ollama AI analysis.',
+          'Spring Security JWT & RBAC endpoints, SOS rate limiter, escalation scheduler, async Ollama advisory analysis, and Geoapify nearby-resource lookup.',
       },
       {
         id: 'data',
@@ -468,7 +489,7 @@ const PROJECT_SUPPLEMENTS: Record<string, ProjectSupplement> = {
         title: 'Incident & Resource Store',
         tech: 'MongoDB · Docker',
         detail:
-          'MongoDB document storage for emergency reports, geospatial coordinates, status logs, and nearby resource discovery.',
+          'MongoDB collections storing incident reports, AI advisory analysis, escalation history, notifications, and emergency resources.',
       },
     ],
   },
@@ -476,118 +497,142 @@ const PROJECT_SUPPLEMENTS: Record<string, ProjectSupplement> = {
     categoryLabel: 'Full-Stack Development | Financial Technology',
     domain: 'Full-Stack',
     features: [
-      'Cryptocurrency market tracking powered by CoinGecko API',
-      'Portfolio holdings monitoring and asset overview',
-      'Cryptocurrency news integration and market information',
-      'REST API backend backed by PostgreSQL',
-      'Modern dark-themed user interface',
+      'Dashboard, holdings overview, exchange trade sync, watchlist & price alerts',
+      'Cached CoinGecko proxy API to reduce rate limits on market & news feeds',
+      'Firebase authentication plus JWT & bcryptjs backend session protection',
+      'Resend email delivery integration for alert and verification flows',
+      'PostgreSQL storage deployed on Render with responsive Vercel web client',
     ],
     architectureSummary: [
-      { label: 'Frontend', value: 'React.js · JS' },
-      { label: 'Backend', value: 'Node.js · Express.js' },
-      { label: 'Database', value: 'PostgreSQL' },
+      { label: 'Frontend', value: 'HTML5 · CSS3 · JS (Vercel)' },
+      { label: 'Backend', value: 'Node.js · Express (Render)' },
+      { label: 'Database', value: 'PostgreSQL · Firebase Auth' },
     ],
     architectureNodes: [
       {
         id: 'client',
-        layer: '01 · FRONTEND',
-        title: 'Market & Portfolio UI',
-        tech: 'React.js · JavaScript',
+        layer: '01 · FRONTEND (VERCEL)',
+        title: 'Multi-Page Web Dashboard',
+        tech: 'HTML5 · CSS3 · JavaScript · Firebase Auth',
         detail:
-          'Dark-themed interface presenting real-time cryptocurrency prices, portfolio monitoring views, and integrated crypto news.',
+          'Responsive pages for market stats, holdings allocation, watchlists, transaction history, price alerts, and crypto news.',
       },
       {
         id: 'api',
-        layer: '02 · BACKEND API',
-        title: 'REST & CoinGecko Service',
-        tech: 'Node.js · Express.js · CoinGecko API',
+        layer: '02 · BACKEND API (RENDER)',
+        title: 'REST & CoinGecko Proxy',
+        tech: 'Node.js · Express.js · Resend · CoinGecko Proxy',
         detail:
-          'REST endpoints coordinating portfolio records and external CoinGecko market & news feeds.',
+          'Routes for portfolio holdings, exchange sync, market cache proxy, watchlist, price-alert checks, and Resend email alerts.',
       },
       {
         id: 'db',
         layer: '03 · DATABASE',
-        title: 'Portfolio Ledger',
+        title: 'Portfolio & Alert Store',
         tech: 'PostgreSQL',
         detail:
-          'Relational storage for tracked assets and user portfolio entries.',
+          'Relational tables storing user profiles, exchange holdings, transaction history, watchlists, and triggered alerts.',
       },
     ],
   },
   'usage-metering-billing-system': {
-    categoryLabel: 'Backend Engineering | API Development',
+    categoryLabel: 'Backend Engineering | Usage Metering & Billing API',
     domain: 'Backend',
     features: [
-      'Usage event tracking and API development',
-      'Usage-based billing calculations',
-      'Idempotency safeguards against duplicate event ingestion',
-      'Webhook handling with HMAC-SHA256 signature verification',
-      'PostgreSQL relational storage and Docker containerization',
+      'Multi-tenant usage ingestion (/generate & /usage/record) with token-aware pricing',
+      'Monthly Free/Pro request and token quota enforcement returning HTTP 429 on excess',
+      'Idempotency-Key deduplication preventing double billing on retried requests',
+      'Mock checkout & signed webhook processor with payment_webhook_events idempotency',
+      'SQL migrations, PostgreSQL persistence, Docker Compose, and 7 automated Node tests',
     ],
     architectureSummary: [
-      { label: 'Runtime', value: 'Node.js · Express.js' },
-      { label: 'Security', value: 'HMAC-SHA256 · Idempotent' },
+      { label: 'Runtime', value: 'Node.js · Express 5' },
+      { label: 'Reliability', value: 'Idempotency · Quota 429' },
       { label: 'Storage', value: 'PostgreSQL · Docker' },
     ],
     architectureNodes: [
       {
         id: 'ingest',
-        layer: '01 · INGESTION & WEBHOOKS',
-        title: 'Verified Event Gateway',
-        tech: 'Express.js · HMAC-SHA256',
+        layer: '01 · INGESTION & QUOTAS',
+        title: 'Metering & Validation',
+        tech: 'Express 5 · Idempotency-Key · Quota Check',
         detail:
-          'Validates incoming usage events and verifies webhook authenticity using HMAC-SHA256 signatures.',
+          'Validates request payloads, enforces Free/Pro monthly request & token caps (HTTP 429), and deduplicates retried billing events.',
       },
       {
         id: 'engine',
-        layer: '02 · METERING ENGINE',
-        title: 'Idempotent Billing Logic',
-        tech: 'Node.js · REST APIs',
+        layer: '02 · BILLING & WEBHOOKS',
+        title: 'Cost Engine & Subscriptions',
+        tech: 'Node.js · Signed Mock Webhooks',
         detail:
-          'Prevents duplicate event billing via idempotency keys and computes usage-based billing totals.',
+          'Computes per-call and token-tiered costs (cached/input/output/reasoning) and processes subscription lifecycle webhooks idempotently.',
       },
       {
         id: 'store',
         layer: '03 · PERSISTENCE',
-        title: 'Containerized Ledger',
-        tech: 'PostgreSQL · Docker',
+        title: 'SQL Migrated Postgres',
+        tech: 'PostgreSQL · Docker Compose · node --test',
         detail:
-          'Stores metered events and billing calculations inside a PostgreSQL database with Docker support.',
+          'Stores tenants, plans, subscriptions, usage_events, and payment_webhook_events with automated test verification.',
       },
     ],
   },
 };
 
+export function matchesExactSkill(techName: string, skillName: string): boolean {
+  const normTech = techName.trim().toLowerCase();
+  const normSkill = skillName.trim().toLowerCase();
+  if (normTech === normSkill) return true;
+
+  const aliases: string[][] = [
+    ['java', 'java 21'],
+    ['javascript'],
+    ['typescript'],
+    ['react', 'react.js'],
+    ['node.js', 'express.js'],
+    ['spring boot', 'spring boot 4'],
+    ['postgresql'],
+    ['mongodb'],
+    ['docker'],
+    ['aws', 'aws cloud'],
+    ['kubernetes'],
+    ['html5'],
+    ['css3'],
+    ['jwt'],
+    ['rest apis'],
+    ['stomp / websockets'],
+    ['ollama'],
+    ['geoapify'],
+    ['leaflet'],
+  ];
+
+  const group = aliases.find((g) => g.includes(normSkill));
+  return group ? group.includes(normTech) : false;
+}
+
 export function enrichProject(project: Project): EnrichedProject {
   const fallbackMatch = FALLBACK_PROJECTS.find((p) => p.slug === project.slug);
   const supplement = PROJECT_SUPPLEMENTS[project.slug];
 
-  // For AERIS, always reflect the current Java 21 + Spring Boot 4 + MongoDB architecture
-  // even if an older database seed still stores Node.js/PostgreSQL.
-  const useFallbackAeris = project.slug === 'aeris' && fallbackMatch;
-
-  const mergedTechnologies = useFallbackAeris
-    ? fallbackMatch.technologies
-    : project.technologies?.length
-      ? project.technologies
-      : fallbackMatch?.technologies ?? [];
-
-  const mergedDescription = useFallbackAeris
-    ? fallbackMatch.description
-    : project.description ?? fallbackMatch?.description ?? project.shortDescription;
+  const mergedTechnologies = project.technologies?.length
+    ? project.technologies
+    : fallbackMatch?.technologies ?? [];
 
   return {
     ...project,
-    shortDescription: useFallbackAeris
-      ? fallbackMatch.shortDescription
-      : project.shortDescription,
-    description: mergedDescription,
+    description:
+      project.description ??
+      fallbackMatch?.description ??
+      project.shortDescription,
     problem: project.problem ?? fallbackMatch?.problem ?? null,
     solution: project.solution ?? fallbackMatch?.solution ?? null,
-    architecture: useFallbackAeris
-      ? fallbackMatch.architecture
-      : project.architecture ?? fallbackMatch?.architecture ?? null,
-    status: useFallbackAeris ? fallbackMatch.status : project.status,
+    architecture:
+      project.architecture ?? fallbackMatch?.architecture ?? null,
+    githubUrl:
+      supplement?.isPrivateRepo
+        ? null
+        : project.githubUrl ?? fallbackMatch?.githubUrl ?? null,
+    demoUrl: project.demoUrl ?? fallbackMatch?.demoUrl ?? null,
     technologies: mergedTechnologies,
     categoryLabel:
       supplement?.categoryLabel ??
@@ -595,6 +640,7 @@ export function enrichProject(project: Project): EnrichedProject {
         ? 'Backend Engineering | API Development'
         : 'Full-Stack Development'),
     domain: supplement?.domain ?? 'Full-Stack',
+    isPrivateRepo: supplement?.isPrivateRepo,
     features: supplement?.features ?? [project.shortDescription],
     architectureSummary: supplement?.architectureSummary ?? [
       { label: 'Status', value: project.status },

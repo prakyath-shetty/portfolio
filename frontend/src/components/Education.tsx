@@ -157,7 +157,7 @@ export default function EducationSection({ education }: EducationProps) {
 
             <div className="aurora-inner-box edu-score-panel">
               <span className="aurora-label" style={{ marginBottom: '6px' }}>
-                {activeEdu.id === 1 ? 'Current Standing' : 'Verified Aggregate'}
+                {activeEdu.id === 1 ? 'Current Standing' : 'Academic Result'}
               </span>
               <div className="edu-highlight-value">
                 {activeEdu.id === 1
@@ -167,7 +167,7 @@ export default function EducationSection({ education }: EducationProps) {
               <p className="edu-highlight-sub">
                 {activeEdu.id === 1
                   ? `Pursuing ${ACADEMIC_STATUS.degree} at Dayananda Sagar College of Engineering, Bengaluru.`
-                  : 'Verified academic score reported in official curriculum record.'}
+                  : `${activeEdu.degree}${activeEdu.field ? ` · ${activeEdu.field}` : ''}.`}
               </p>
 
               <div style={{ marginTop: 'auto', paddingTop: '12px' }}>

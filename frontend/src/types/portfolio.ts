@@ -48,6 +48,7 @@ export interface Project {
 export interface EnrichedProject extends Project {
   categoryLabel: string;
   domain: 'Full-Stack' | 'Backend';
+  isPrivateRepo?: boolean;
   features: string[];
   architectureSummary: { label: string; value: string }[];
   architectureNodes: ArchitectureNode[];
@@ -93,7 +94,17 @@ export interface Certificate {
   certificateUrl: string | null;
   description: string | null;
   sortOrder: number;
-  status?: 'Completed' | 'Currently Learning' | 'Coursework';
+  badgeText?: string;
+  periodLabel?: string;
+  credentialNote?: string;
+  topics?: string[];
+}
+
+export interface CareerFocusItem {
+  title: string;
+  glyph: string;
+  subItems?: string[];
+  projectSkill?: string;
 }
 
 export interface CareerFocusTrack {
@@ -101,7 +112,7 @@ export interface CareerFocusTrack {
   title: string;
   subtitle: string;
   summary: string;
-  groups: { label: string; items: string[] }[];
+  groups: { label: string; items: CareerFocusItem[] }[];
 }
 
 export interface ContactPayload {
